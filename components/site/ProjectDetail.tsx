@@ -30,15 +30,14 @@ export default function ProjectDetail({
   shotClass?: string;
 }) {
   const t = getDictionary(lang).project;
-  const [lead, ...rest] = shots;
-
   return (
     /* The aside track is a variable so a host can tighten it without a prop:
        the modal sets --aside-w, the page takes the 18rem default. */
     <div className="grid items-start gap-[42px] md:grid-cols-[1fr_var(--aside-w,18rem)]">
-      {/* Shots. The first is centred in the viewport so the page opens on the
-       * hero image rather than its top edge; the rest stack underneath.
-       * `priority` only on the lead — the others are below the fold. */}
+      {/* Every shot in one list, so the space between any two of them is
+       * literally the same gap. The lead used to sit in its own 65vh box
+       * that centred it in the viewport, which is what put a visibly bigger
+       * space under the first image than between the rest. */}
       <div className={`order-2 flex flex-col gap-5 md:order-1 ${shotClass}`}>
         {shots.length === 0 && (
           <div className="grid h-64 place-items-center rounded-2xl bg-tile text-sm text-muted">
@@ -46,39 +45,27 @@ export default function ProjectDetail({
           </div>
         )}
 
-        {/* The 65vh box only exists from md, where the shots sit beside the
-         * aside and the lead is meant to open centred in the viewport. In
-         * one column it just left the image floating in ~150px of empty
-         * space above and below. */}
-        {lead && (
-          <div className="flex items-center md:min-h-[65vh]">
-            <Image
-              src={lead.src}
-              width={lead.width}
-              height={lead.height}
-              /* Describes the thing, not its position in a list: image search
-               * and screen readers both get something useful out of it. */
-              alt={`${project.name} — ${project.kind}`}
-              priority
-              sizes="(max-width: 768px) 100vw, 700px"
-              /* next/image compresses at 75 by default, which turns dense UI
-               * screenshots to mush — small type and 1px borders are exactly
-               * what that setting throws away. These are the work itself, so
-               * they get near-lossless treatment. */
-              quality={90}
-              className="h-auto w-full rounded-2xl bg-tile"
-            />
-          </div>
-        )}
-
-        {rest.map((shot, i) => (
+        {shots.map((shot, i) => (
           <Image
             key={shot.src}
             src={shot.src}
             width={shot.width}
             height={shot.height}
-            alt={t.screenAlt(project.name, i + 2, shots.length)}
+            /* The lead describes the thing rather than its place in a list:
+             * image search and screen readers both get something out of it.
+             * The rest are numbered. */
+            alt={
+              i === 0
+                ? `${project.name} — ${project.kind}`
+                : t.screenAlt(project.name, i + 1, shots.length)
+            }
+            /* Only the lead is above the fold. */
+            priority={i === 0}
             sizes="(max-width: 768px) 100vw, 700px"
+            /* next/image compresses at 75 by default, which turns dense UI
+             * screenshots to mush — small type and 1px borders are exactly
+             * what that setting throws away. These are the work itself, so
+             * they get near-lossless treatment. */
             quality={90}
             className="h-auto w-full rounded-2xl bg-tile"
           />
@@ -88,9 +75,16 @@ export default function ProjectDetail({
       <aside
         className={`order-1 flex flex-col gap-5 md:order-2 md:sticky ${stickyTop}`}
       >
-        {project.tags && (
-          <ul className="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
+        {(project.tags || project.badge) && (
+          <ul className="flex flex-wrap items-center gap-2">
+            {/* Amber rather than the site blue: blue is the accent for things
+             * you can click, and this is a state, not a control. */}
+            {project.badge && (
+              <li className="rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-900">
+                {project.badge}
+              </li>
+            )}
+            {project.tags?.map((tag) => (
               <li
                 key={tag}
                 className="rounded-full bg-control px-3 py-1 text-xs font-medium text-[#42413F]"

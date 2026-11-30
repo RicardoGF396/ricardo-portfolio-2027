@@ -30,12 +30,15 @@ export default function ProjectRow({
   year,
   name,
   kind,
+  badge,
   href,
   preview,
 }: {
   year: string;
   name: string;
   kind: string;
+  /* Already in the page's language: this component never sees the locale. */
+  badge?: string;
   /* Built by the page, language prefix included. This is a client component
    * and has no business knowing which locale it is in. */
   href: string;
@@ -79,6 +82,11 @@ export default function ProjectRow({
           <span className="ml-2 font-normal text-[#42413F] group-hover:text-blue-600">
             {kind}
           </span>
+          {badge && (
+            <span className="ml-2 whitespace-nowrap rounded-full bg-amber-100 px-2 py-0.5 align-middle text-xs font-medium text-amber-900">
+              {badge}
+            </span>
+          )}
         </span>
         <IconArrowRight
           size={16}

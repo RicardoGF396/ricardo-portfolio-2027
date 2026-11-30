@@ -42,13 +42,14 @@ export default async function ProjectsPage(
       </p>
 
       <ul className="mt-8">
-        {getProjects(lang).map(({ year, name, kind, slug }) => (
+        {getProjects(lang).map(({ year, name, kind, slug, badge }) => (
           <li key={`${year}-${name}`} className="border-b border-line">
             {slug ? (
               <ProjectRow
                 year={year}
                 name={name}
                 kind={kind}
+                badge={badge}
                 href={localePath(lang, `/projects/${slug}`)}
                 preview={PROJECT_IMAGES[slug]?.[0]}
               />

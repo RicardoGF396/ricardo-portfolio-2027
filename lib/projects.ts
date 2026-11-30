@@ -19,11 +19,37 @@ export interface Project {
   summary?: string;
   role?: string;
   status?: string;
+  /* A short pill shown beside the name in the list and above the write-up.
+   * For the state of the work itself ("In progress"), which is louder than
+   * `status` and readable without opening the project. */
+  badge?: string;
   stack?: string[];
   url?: string | null;
 }
 
 export const PROJECTS: Project[] = [
+  {
+    year: "2026",
+    name: "Wicode Website",
+    kind: "Company site",
+    slug: "wicode-website",
+    badge: "In progress",
+    tags: ["Web", "Marketing", "Interactive"],
+    summary:
+      "The site for Wicode, a software studio in León that builds custom systems for businesses which outgrew Excel and WhatsApp. Designed and built to their requirements. Rather than claim the chaos costs money, the page works the figure out: a calculator turns team size, hours lost and cost per hour into pesos, in the browser, promising no savings. Four scenes then stage the problems it names, each a working mock rather than an illustration.",
+    role: "Design & build \u2014 from their requirements",
+    status: "In beta \u2014 pre-launch",
+    stack: [
+      "Next.js 16",
+      "React",
+      "TypeScript",
+      "Tailwind",
+      "Motion",
+      "Vercel",
+      "Figma",
+    ],
+    url: "https://wicode-website-beta.vercel.app",
+  },
   {
     year: "2026",
     name: "SF-UI Library",
@@ -91,27 +117,6 @@ export const PROJECTS: Project[] = [
       "Mercado Libre API",
     ],
     url: null,
-  },
-  {
-    year: "2026",
-    name: "Wicode Website",
-    kind: "Company site",
-    slug: "wicode-website",
-    tags: ["Web", "Marketing", "Interactive"],
-    summary:
-      "The site for Wicode, a software studio in Le\u00f3n that builds custom systems for businesses which outgrew Excel and WhatsApp. Designed and built to their requirements. The pitch is \u201cfrom chaos to system\u201d, and the page argues it instead of asserting it: a calculator turns three sliders \u2014 team size, hours lost a week, cost per hour \u2014 into what the disorder costs over a week, a month, a year and three years, worked out in the browser with nothing sent anywhere, and says plainly that it promises no savings. Four scenes then stage the problems it names, each a working mock of the real thing: stock that disagrees with the shelf, three WhatsApp quotes at three prices, a delivery status that lives on one driver\u2019s phone, three versions of the same sales spreadsheet. Below that, four services, a five-step process pinned to the scroll that ends in a signed scope, video case studies, the Lab blog and a booking flow.",
-    role: "Design & build \u2014 from their requirements",
-    status: "In beta \u2014 pre-launch",
-    stack: [
-      "Next.js 16",
-      "React",
-      "TypeScript",
-      "Tailwind",
-      "Motion",
-      "Vercel",
-      "Figma",
-    ],
-    url: "https://wicode-website-beta.vercel.app",
   },
   {
     year: "2026",
