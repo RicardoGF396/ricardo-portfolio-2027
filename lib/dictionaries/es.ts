@@ -9,7 +9,7 @@ import type { Dictionary } from "./en";
 export const es: Dictionary = {
   site: {
     jobTitle: "Desarrollador UX/UI",
-    role: "Desarrollador UX/UI · Design Systems",
+    role: "Desarrollador UX/UI\u00a0· Design Systems",
     description:
       "Desarrollador UX/UI que diseña en Figma y lleva el código a producción: React, Angular, Flutter y Swift. Web, mobile y ecommerce. León, México.",
   },

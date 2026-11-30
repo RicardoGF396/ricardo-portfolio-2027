@@ -8,13 +8,14 @@ import {
   IconMail,
   IconArrowRight,
   IconUserCircle,
+  IconBrandLinkedin,
   type TablerIcon,
 } from "@tabler/icons-react";
 
 import { CV, SITE } from "@/lib/site";
 import { localePath, type Locale } from "@/lib/i18n";
 import { getDictionary, type Dictionary } from "@/lib/dictionaries";
-import LangSwitch from "./LangSwitch";
+import LangSwitch, { HEADER_CONTROL } from "./LangSwitch";
 
 interface NavLinkProps {
   /* Which label in the dictionary's `nav` block this row shows. */
@@ -61,7 +62,10 @@ export default function Sidebar({ lang }: { lang: Locale }) {
     /* Width comes from the shell's grid track now, not a column span. */
     <div>
       <div className="flex w-full flex-col gap-5 p-6 lg:sticky lg:top-0 lg:h-screen lg:justify-between lg:gap-4 2xl:px-8">
-        <div className="flex items-center justify-between gap-3">
+        {/* `items-start`: the role wraps to two lines in the narrow track, and
+         * centred controls then float beside the second line instead of
+         * sitting level with the name. */}
+        <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3 lg:gap-4">
             <div className="relative size-10 shrink-0 rounded-full overflow-hidden">
               <Image fill sizes="40px" alt="Ricardo" src="/images/its me.jpeg" />
@@ -70,23 +74,26 @@ export default function Sidebar({ lang }: { lang: Locale }) {
               <Link href={localePath(lang)} className="font-medium text-sm">
                 {SITE.name}
               </Link>
-              <p className="text-sm text-[#42413F]">{dict.site.role}</p>
+              {/* The role is 222px of text in a ~190px column at every size,
+               * so it always takes two lines; balanced, it breaks after the
+               * separator instead of orphaning the last word. */}
+              <p className="text-sm text-balance text-[#42413F]">
+                {dict.site.role}
+              </p>
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2">
+          {/* The brand SVG was a solid black square next to a hairline glyph,
+           * which on a phone read as one button and one smudge. The outline
+           * mark is the one the contact page already uses. */}
+          <div className="flex shrink-0 items-center gap-1">
             <Link
               href="https://www.linkedin.com/in/ricardogf396/"
               target="_blank"
               aria-label="LinkedIn"
+              className={HEADER_CONTROL}
             >
-              <Image
-                className="opacity-70 hover:opacity-90"
-                src="/icons/linkedin.svg"
-                alt="LinkedIn"
-                width={32}
-                height={32}
-              />
+              <IconBrandLinkedin stroke={1.75} size={18} />
             </Link>
             <LangSwitch lang={lang} />
           </div>

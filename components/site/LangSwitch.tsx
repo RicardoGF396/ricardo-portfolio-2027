@@ -3,6 +3,12 @@ import { IconLanguage } from "@tabler/icons-react";
 import { LOCALES, LOCALE_NAME, type Locale } from "@/lib/i18n";
 import LangLink from "./LangLink";
 
+/* Shared with the LinkedIn link beside it, so the two controls in the sidebar
+ * header are the same object at the same weight. It lives here rather than in
+ * Sidebar because Sidebar imports this file, not the other way round. */
+export const HEADER_CONTROL =
+  "flex h-8 shrink-0 items-center gap-1 rounded-lg px-2 text-xs font-medium uppercase text-[#42413F] opacity-70 transition-colors hover:bg-[#ECECEC] hover:text-blue-600 hover:opacity-100";
+
 /* The language switch, as one icon beside the social links.
  *
  * It used to be a two-segment EN | ES button sharing a `flex-wrap` row with
@@ -26,12 +32,14 @@ export default function LangSwitch({
     <LangLink
       to={other}
       label={LOCALE_NAME[other]}
-      className={`flex h-8 shrink-0 items-center gap-1 rounded-lg px-2 text-xs font-medium uppercase text-[#42413F] opacity-70 transition-colors hover:bg-[#ECECEC] hover:text-blue-600 hover:opacity-100 ${className}`}
+      className={`${HEADER_CONTROL} ${className}`}
     >
       <IconLanguage stroke={1.75} size={18} />
       {/* Fixed width: "es" and "en" are a pixel apart otherwise, and the whole
-       * point of moving this control was that it stops shifting. */}
-      <span className="w-5 text-center">{other}</span>
+       * point of moving this control was that it stops shifting. It goes
+       * altogether on a phone, where those 26px are the difference between the
+       * name fitting on one line and not. */}
+      <span className="w-5 text-center max-sm:hidden">{other}</span>
     </LangLink>
   );
 }

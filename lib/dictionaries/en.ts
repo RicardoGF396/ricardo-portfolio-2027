@@ -6,7 +6,7 @@ export const en = {
   site: {
     jobTitle: "UX/UI Developer",
     /* The line under the name in the sidebar. */
-    role: "UX/UI Developer · Design Systems",
+    role: "UX/UI Developer\u00a0· Design Systems",
     /* Under ~155 characters so Google shows it whole, and front-loaded with
      * the job title someone would actually search for. */
     description:
