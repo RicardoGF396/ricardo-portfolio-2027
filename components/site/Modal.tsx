@@ -68,7 +68,11 @@ export default function Modal({
       {/* The scroll surface is the full sheet, so the wheel answers wherever
        * the pointer is. The close button rides it rather than the content, so
        * it pins to the screen's corner. */}
-      <div className="h-full overflow-y-auto overscroll-contain">
+      {/* `flex` + `m-auto` on the content below, rather than a centring
+       * transform: short write-ups sit in the middle of the sheet, long ones
+       * resolve both auto margins to zero and scroll from the top. Centring
+       * with translate or justify-center would have clipped the tall ones. */}
+      <div className="flex h-full flex-col overflow-y-auto overscroll-contain">
         {/* Zero-height sticky rail: the button stays put without taking a row
          * of layout from the content under it. */}
         <div className="sticky top-0 z-30 h-0">
@@ -87,7 +91,7 @@ export default function Modal({
         {/* Under md the write-up is one column and its first row — the tags —
          * runs the full width, straight under the close button. The extra top
          * padding starts it below the button instead. */}
-        <div className="mx-auto w-[min(940px,90vw)] pb-16 pt-16 md:pt-8">
+        <div className="m-auto w-[min(940px,90vw)] pb-16 pt-16 md:pt-8">
           {children}
         </div>
       </div>

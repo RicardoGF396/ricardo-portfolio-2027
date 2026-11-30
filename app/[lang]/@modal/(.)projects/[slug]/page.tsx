@@ -24,7 +24,15 @@ export default async function ProjectModal(
         lang={lang}
         project={project}
         shots={PROJECT_IMAGES[slug] ?? []}
-        stickyTop="md:top-[50dvh] md:-translate-y-1/2"
+        /* Pinned to the top of the sheet, not centred in it. `top-[50dvh]`
+         * with a -50% transform pulled the aside half its own height above
+         * the sheet whenever the shots were too short for the sticky to
+         * engage, and sassp — the one project with a single shot — lost its
+         * title off the top of the screen. Centring it in the grid row
+         * instead only moves the problem to the long write-ups, where the
+         * row is 10,000px tall and the title starts somewhere past the
+         * fold. Top-aligned is the only position that holds for both. */
+        stickyTop="md:top-8"
         /* The sheet is as wide as the screen; the shots are not. Capped and
          * centred in their track, so they never scale past their source. */
         shotClass="mx-auto w-full max-w-[560px]"
