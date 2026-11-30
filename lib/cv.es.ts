@@ -37,6 +37,9 @@ export const EXPERIENCE_ES: Role[] = [
     bullets: [
       "Diseñé y entregué 12 proyectos en un año para el Gobierno del Estado de Guanajuato; comencé como Líder de Diseño y el rol se amplió para incluir el desarrollo fullstack.",
       "Lideré al equipo de diseño y construí un Design System interno en Angular 20, integrado con Figma y documentado en Storybook, empaquetado como librería y adoptado por todos los equipos de desarrollo.",
+      "Lideré una plataforma full stack para que estudiantes consulten y se inscriban a servicios sociales profesionales: diseñé la arquitectura del sistema y la desarrollé con Angular y .NET, con Keycloak para la gestión de identidad y acceso, e inicio de sesión con Google y Microsoft.",
+      "Apliqué Spec-Driven Development, una metodología de desarrollo asistida por IA, para definir especificaciones antes de implementar.",
+      "Trabajé directamente con clientes: levantamiento de requerimientos, presentaciones de avances y propuestas de solución.",
       "Gestioné el ciclo completo de cada proyecto: levantamiento de requerimientos con equipos de gobierno e internos, investigación, análisis, prototipado, handoff e implementación.",
       "Convertí el alcance en objetivos por sprint mediante reportes y sesiones de planeación mensuales.",
     ],
@@ -49,8 +52,13 @@ export const EXPERIENCE_ES: Role[] = [
     bullets: [
       "Líder de UI/UX en más de 60 productos digitales de logística, finanzas, manufactura, gobierno y comercio electrónico.",
       "Diseño propuestas visuales y Design Systems completos, desde el levantamiento de requerimientos hasta el handoff a desarrollo.",
-      "Diseño y desarrollo tiendas en línea de principio a fin, checkout incluido; construyo sitios en Framer.",
-      "Participé como desarrollador en una app nativa de iOS (Swift) para una farmacia (ISSEG) en León.",
+      "Diseño y desarrollo tiendas en línea de principio a fin, checkout incluido.",
+      "Diseño y desarrollo del Design System de Wicode en React y Next.js, utilizado en todos los productos digitales de la empresa.",
+      "Desarrollo de sitios y tiendas en Framer, Shopify y WordPress, con seguimiento SEO en Google Search Console.",
+      "Colaboré como desarrollador en un proyecto iOS (Swift) para una farmacia (ISSEG) en León.",
+      "Encargado del rebranding de la empresa, trabajando en Figma, Photoshop e Illustrator.",
+      "Juntas y presentaciones directas con clientes, además de capacitaciones.",
+      "Gestión de proyectos con PMs y equipos de ingeniería en Jira y ClickUp, con metodología Spec-Driven Development.",
     ],
   },
   {
@@ -141,6 +149,10 @@ export const SKILLS_ES: { label: string; items: string[] }[] = [
     ],
   },
   {
+    label: "CMS y e-commerce",
+    items: ["Framer", "Shopify", "WordPress", "WooCommerce"],
+  },
+  {
     label: "Mobile",
     items: ["Flutter", "React Native", "Swift", "SwiftUI"],
   },
@@ -161,6 +173,9 @@ export const SKILLS_ES: { label: string; items: string[] }[] = [
     label: "Backend y Cloud",
     items: [
       "Node.js",
+      ".NET",
+      "Keycloak",
+      "SSO (Google, Microsoft)",
       "Supabase",
       "PostgreSQL",
       "SQL Server",
@@ -179,7 +194,17 @@ export const SKILLS_ES: { label: string; items: string[] }[] = [
       "Google Analytics",
       "Looker",
       "Microsoft Clarity",
+      "Google Search Console",
       "Meta Ads",
+    ],
+  },
+  {
+    label: "Proceso",
+    items: [
+      "Spec-Driven Development",
+      "Jira",
+      "ClickUp",
+      "Presentaciones y capacitaciones a clientes",
     ],
   },
   {

@@ -53,9 +53,29 @@ export const EXPERIENCE: Role[] = [
     bullets: [
       "Designed and delivered 12 projects in one year for the Government of the State of Guanajuato; started as Design Lead and expanded the role to also own full-stack development.",
       "Led the design team and built an in-house design system in Angular 20, integrated with Figma and documented in Storybook, packaged as a library adopted by all development teams.",
+      "Led a full-stack platform for students to search and enroll in professional social-service programs: designed the system architecture and built it with Angular and .NET, using Keycloak for identity and access management with Google and Microsoft sign-in.",
+      "Applied Spec-Driven Development, an AI-assisted methodology, to define specifications before implementation.",
+      "Worked directly with clients on requirements gathering, progress presentations and solution proposals.",
       "Ran the full lifecycle of each project: research, design, analysis, prototyping, handoff and implementation.",
       "Coordinated requirements gathering with both the Guanajuato and Cloudgenia teams, led solution analysis, and oversaw component creation in Figma and Angular.",
       "Produced monthly reports and planning sessions that turned scope into concrete sprint-level goals.",
+    ],
+  },
+  {
+    company: "Wicode",
+    title: "Frontend Developer & UI/UX Designer Lead",
+    meta: "León, Gto. · Hybrid · Contract",
+    period: "Nov 2024 — Present",
+    bullets: [
+      "UI/UX lead for 60+ digital products across logistics, finance, manufacturing, government and ecommerce.",
+      "Design visual proposals and complete design systems, from requirements gathering through developer handoff.",
+      "A good share of that work is ecommerce: I design the storefront and then build it, checkout included.",
+      "Designed and built Wicode's Design System in React and Next.js, used across all of the company's digital products.",
+      "Build websites and online stores with Framer, Shopify and WordPress, tracking SEO performance in Google Search Console.",
+      "Contributed as a developer on an iOS (Swift) project for a pharmacy (ISSEG) in León.",
+      "Led the company's rebranding using Figma, Photoshop and Illustrator.",
+      "Lead client meetings, presentations and training sessions.",
+      "Manage projects with PMs and engineers in Jira and ClickUp, following Spec-Driven Development.",
     ],
   },
   {
@@ -70,18 +90,6 @@ export const EXPERIENCE: Role[] = [
       "Built image compression pipelines that took assets from 600KB–1MB down to ~90KB with no visible quality loss.",
       "Built reusable animation systems with GSAP and supported motion workflows with After Effects.",
       "Maintained full ownership of the codebase, deployments and version control.",
-    ],
-  },
-  {
-    company: "Wicode",
-    title: "Frontend Developer & UI/UX Designer Lead",
-    meta: "León, Gto. · Hybrid · Contract",
-    period: "Nov 2024 — Present",
-    bullets: [
-      "UI/UX lead for 60+ digital products across logistics, finance, manufacturing, government and ecommerce.",
-      "Design visual proposals and complete design systems, from requirements gathering through developer handoff.",
-      "A good share of that work is ecommerce: I design the storefront and then build it, checkout included.",
-      "Build websites in Framer, and contributed as a developer on an iOS (Swift) project for a pharmacy (ISSEG) in León.",
     ],
   },
   {
@@ -164,6 +172,10 @@ export const SKILLS: { label: string; items: string[] }[] = [
     ],
   },
   {
+    label: "CMS & e-commerce",
+    items: ["Framer", "Shopify", "WordPress", "WooCommerce"],
+  },
+  {
     label: "Mobile",
     items: ["Flutter", "React Native", "Swift", "SwiftUI"],
   },
@@ -182,7 +194,16 @@ export const SKILLS: { label: string; items: string[] }[] = [
   },
   {
     label: "Backend & data",
-    items: ["Node.js", "Supabase", "PostgreSQL", "SQL Server", "Firebase"],
+    items: [
+      "Node.js",
+      ".NET",
+      "Keycloak",
+      "SSO (Google, Microsoft)",
+      "Supabase",
+      "PostgreSQL",
+      "SQL Server",
+      "Firebase",
+    ],
   },
   {
     label: "Cloud & tooling",
@@ -196,7 +217,17 @@ export const SKILLS: { label: string; items: string[] }[] = [
       "Looker",
       "Google Analytics",
       "Microsoft Clarity",
+      "Google Search Console",
       "Meta Ads",
+    ],
+  },
+  {
+    label: "Process",
+    items: [
+      "Spec-Driven Development",
+      "Jira",
+      "ClickUp",
+      "Client presentations & training",
     ],
   },
   {
