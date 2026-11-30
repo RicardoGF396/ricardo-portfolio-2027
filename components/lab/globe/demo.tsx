@@ -40,7 +40,6 @@ export default function GlobeDemo() {
     <div className="w-full">
       <div className="relative mx-auto aspect-square w-[272px]">
         <Globe config={CONFIG} />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_200%,rgba(0,0,0,0.18),rgba(255,255,255,0))]" />
       </div>
 
       <p className="pt-2 text-center text-xs text-muted-foreground">
