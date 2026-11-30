@@ -7,8 +7,13 @@ import { cn } from "@/lib/utils"
 /* ShineBorder — magicui
  * (https://magicui.design/docs/components/shine-border). An overlay that masks
  * a drifting radial gradient down to the border box of its parent, so the
- * border itself appears to catch light. Needs a positioned parent. The `shine`
- * keyframes it animates already live in app/globals.css. Vendored verbatim. */
+ * border itself appears to catch light. Needs a positioned parent.
+ *
+ * Changed from the vendored copy in one place: the class is `animate-shine`
+ * rather than `motion-safe:animate-shine`. The animation is declared by hand
+ * in app/globals.css, because routing a per-element --duration through a
+ * Tailwind @theme token silently produces no animation at all — see the note
+ * there. The reduced-motion guard moved into that rule. */
 
 interface ShineBorderProps extends React.HTMLAttributes<HTMLDivElement> {
   /**
@@ -60,7 +65,7 @@ export function ShineBorder({
         } as React.CSSProperties
       }
       className={cn(
-        "motion-safe:animate-shine pointer-events-none absolute inset-0 size-full rounded-[inherit] will-change-[background-position]",
+        "animate-shine pointer-events-none absolute inset-0 size-full rounded-[inherit] will-change-[background-position]",
         className
       )}
       {...props}

@@ -341,7 +341,7 @@ export default function Home() {
           if you want a full one back. */}
 
       {/* analytics.png */}
-      <GridItem className="overflow-hidden">
+      <GridItem className="grid place-items-center overflow-hidden bg-tile p-3">
         <Shot
           src="/designs/analytics-revenue.png"
           w={725}
@@ -349,7 +349,7 @@ export default function Home() {
           alt="Revenue chart at $248,610 for Q4, with a Dec 3 tooltip comparing $22.6k against last quarter"
         />
       </GridItem>
-      <GridItem className="overflow-hidden">
+      <GridItem className="grid place-items-center overflow-hidden bg-tile p-3">
         <Shot
           src="/designs/analytics-shipped.png"
           w={760}
@@ -357,7 +357,7 @@ export default function Home() {
           alt="Tasks shipped panel: 1,516 over 26 weeks and a dot-grid heatmap of daily output"
         />
       </GridItem>
-      <GridItem className="overflow-hidden">
+      <GridItem className="grid place-items-center overflow-hidden bg-tile p-3">
         <Shot
           src="/designs/analytics-rhythm.png"
           w={760}
@@ -367,7 +367,7 @@ export default function Home() {
       </GridItem>
 
       {/* users-panel.png */}
-      <GridItem className="overflow-hidden">
+      <GridItem className="grid place-items-center overflow-hidden bg-tile p-3">
         <Shot
           src="/designs/users-panel-active.png"
           w={773}
@@ -375,7 +375,7 @@ export default function Home() {
           alt="Active top users card: 2,184 this month with a cluster of member avatars"
         />
       </GridItem>
-      <GridItem className="overflow-hidden">
+      <GridItem className="grid place-items-center overflow-hidden bg-tile p-3">
         <Shot
           src="/designs/users-panel-plans.png"
           w={374}
@@ -383,17 +383,9 @@ export default function Home() {
           alt="Users by plan as nested bubbles: 1,412 free, 806 pro, 482 team, 147 enterprise"
         />
       </GridItem>
-      <GridItem className="overflow-hidden">
-        <Shot
-          src="/designs/users-panel-cards.png"
-          w={512}
-          h={330}
-          alt="Customer card for Sofia Marin at Ledgerly, on the Team plan with 142 sessions"
-        />
-      </GridItem>
 
       {/* solaris-board.png */}
-      <GridItem className="overflow-hidden">
+      <GridItem className="grid place-items-center overflow-hidden bg-tile p-3">
         <Shot
           src="/designs/solaris-board-nav.png"
           w={280}
@@ -401,7 +393,7 @@ export default function Home() {
           alt="Acme Studio sidebar with Search, Inbox, Assigned, Activity and AI Notetaker"
         />
       </GridItem>
-      <GridItem className="overflow-hidden">
+      <GridItem className="grid place-items-center overflow-hidden bg-tile p-3">
         <Shot
           src="/designs/solaris-board-card.png"
           w={326}
@@ -409,7 +401,7 @@ export default function Home() {
           alt="Design System board card dated May 22, with a 2 of 16 subtask list expanded"
         />
       </GridItem>
-      <GridItem className="overflow-hidden">
+      <GridItem className="grid place-items-center overflow-hidden bg-tile p-3">
         <Shot
           src="/designs/solaris-board-progress.png"
           w={256}
@@ -419,7 +411,7 @@ export default function Home() {
       </GridItem>
 
       {/* digital-assets.png */}
-      <GridItem className="overflow-hidden">
+      <GridItem className="grid place-items-center overflow-hidden bg-tile p-3">
         <Shot
           src="/designs/digital-assets-nav.png"
           w={297}
@@ -427,7 +419,7 @@ export default function Home() {
           alt="slashpro sidebar with Digital Assets selected and a count of 214 products"
         />
       </GridItem>
-      <GridItem className="overflow-hidden">
+      <GridItem className="grid place-items-center overflow-hidden bg-tile p-3">
         <Shot
           src="/designs/digital-assets-folders.png"
           w={600}
@@ -435,7 +427,7 @@ export default function Home() {
           alt="Digital Assets header — 48,920 assets, 312 GB — above the asset-type tabs and folder cards"
         />
       </GridItem>
-      <GridItem className="overflow-hidden">
+      <GridItem className="grid place-items-center overflow-hidden bg-tile p-3">
         <Shot
           src="/designs/digital-assets-table.png"
           w={560}
@@ -444,7 +436,7 @@ export default function Home() {
         />
       </GridItem>
 
-      <GridItem className="overflow-hidden">
+      <GridItem className="grid place-items-center overflow-hidden bg-tile p-3">
         <Shot
           src="/designs/escalation-reports.png"
           w={713}
@@ -453,7 +445,7 @@ export default function Home() {
         />
       </GridItem>
 
-      <GridItem className="overflow-hidden">
+      <GridItem className="grid place-items-center overflow-hidden bg-tile p-3">
         <Shot
           src="/designs/sleep-tracking.png"
           w={995}
@@ -475,7 +467,7 @@ export default function Home() {
         />
       </GridItem>
 
-      <GridItem className="overflow-hidden">
+      <GridItem className="grid place-items-center overflow-hidden bg-tile p-3">
         <Shot
           src="/designs/cart.png"
           w={1638}
@@ -550,7 +542,7 @@ export default function Home() {
         />
       </GridItem>
 
-      <GridItem className="overflow-hidden">
+      <GridItem className="grid place-items-center overflow-hidden bg-tile p-3">
         <Shot
           src="/designs/nutrition-rings.png"
           w={1600}
@@ -559,7 +551,7 @@ export default function Home() {
         />
       </GridItem>
 
-      <GridItem className="overflow-hidden">
+      <GridItem className="grid place-items-center overflow-hidden bg-tile p-3">
         <Shot
           src="/designs/meals-today.png"
           w={1600}
@@ -568,7 +560,7 @@ export default function Home() {
         />
       </GridItem>
 
-      <GridItem className="overflow-hidden">
+      <GridItem className="grid place-items-center overflow-hidden bg-tile p-3">
         <Shot
           src="/designs/services.png"
           w={1805}

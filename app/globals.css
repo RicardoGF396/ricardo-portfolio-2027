@@ -205,12 +205,6 @@ body {
   --color-input: rgba(0, 0, 0, 0.12);
   --color-ring: #026edb;
 
-  /* magicui/marquee and magicui/shine-border ship their animation as theme
-   * entries plus the keyframes below; without them the components render
-   * but never move. */
-  --animate-marquee: marquee var(--duration) infinite linear;
-  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
-  --animate-shine: shine var(--duration) infinite linear;
 }
 
 [data-theme="dark"] {
@@ -256,5 +250,40 @@ body {
   }
   to {
     background-position: 0% 0%;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * magicui's marquee and shine-border take their speed from a --duration
+ * set inline on the element, and these used to be @theme entries
+ * (--animate-marquee: marquee var(--duration) infinite linear). That cannot
+ * work: a custom property's value is resolved where it is DECLARED, and
+ * @theme declares them on :root. The nested var(--duration) therefore
+ * resolved against :root, found nothing, and the whole declaration became
+ * invalid — so `animation` computed to `none` and both components rendered
+ * perfectly while never moving. Nothing warned; the class existed and the
+ * keyframes existed.
+ *
+ * Declaring the animation on the class puts var(--duration) directly in the
+ * `animation` property, where it resolves on the element — the only place
+ * --duration is ever set. The fallbacks match each component's own default,
+ * so a call site that sets no duration still animates.
+ * ------------------------------------------------------------------ */
+@layer utilities {
+  .animate-marquee {
+    animation: marquee var(--duration, 40s) infinite linear;
+  }
+
+  .animate-marquee-vertical {
+    animation: marquee-vertical var(--duration, 40s) linear infinite;
+  }
+
+  /* ShineBorder asked for this as motion-safe:animate-shine. A variant
+   * cannot be attached to a hand-written class, so the guard moved into the
+   * rule and the component now asks for a plain animate-shine. */
+  @media (prefers-reduced-motion: no-preference) {
+    .animate-shine {
+      animation: shine var(--duration, 14s) infinite linear;
+    }
   }
 }
