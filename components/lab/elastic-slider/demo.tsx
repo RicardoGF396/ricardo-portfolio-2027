@@ -3,6 +3,9 @@
 import { useState } from "react";
 import ElasticSlider from "./ElasticSlider";
 
+/* The library ships this as a volume control, so `leftIcon` and `rightIcon`
+ * default to two speakers. On a slider labelled "Spring stiffness" they read
+ * as a mistake, so both are turned off and the track carries the meaning. */
 export default function ElasticSliderDemo() {
   const [value, setValue] = useState(64);
 
@@ -20,6 +23,8 @@ export default function ElasticSliderDemo() {
         ariaLabel="Spring stiffness"
         rangeColor="#026edb"
         valuePosition="top"
+        leftIcon={null}
+        rightIcon={null}
       />
       <div className="flex flex-col gap-2 border-t border-line pt-3">
         <div className="text-[12px] text-muted">Stepped, no value label</div>
@@ -28,8 +33,10 @@ export default function ElasticSliderDemo() {
           isStepped
           stepSize={10}
           valuePosition="none"
-          ariaLabel="Damping"
           rangeColor="#026edb"
+          ariaLabel="Stepped example"
+          leftIcon={null}
+          rightIcon={null}
         />
       </div>
     </div>
