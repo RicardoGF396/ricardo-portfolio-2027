@@ -15,6 +15,7 @@ import InviteCard from "@/components/invite/InviteCard";
 import ChartCard from "@/components/chart/ChartCard";
 
 import InView from "@/components/lab/InView";
+import WebGLInView from "@/components/lab/WebGLInView";
 /* Kibo UI (kibo-ui.com) */
 import CreditCardDemo from "@/components/lab/credit-card/demo";
 import AnnouncementDemo from "@/components/lab/announcement/demo";
@@ -204,9 +205,9 @@ export default function Home() {
       </GridItem>
 
       <GridItem className="grid place-items-center bg-tile p-3">
-        <InView minHeight={296}>
+        <WebGLInView minHeight={296}>
           <GlobeDemo />
-        </InView>
+        </WebGLInView>
       </GridItem>
 
       <GridItem className="grid place-items-center bg-tile p-3">
@@ -229,9 +230,9 @@ export default function Home() {
       </GridItem>
 
       <GridItem className="grid place-items-center bg-tile p-3">
-        <InView minHeight={220}>
+        <WebGLInView minHeight={220}>
           <ASCIITextDemo />
-        </InView>
+        </WebGLInView>
       </GridItem>
 
       <GridItem className="grid place-items-center bg-tile p-3">
@@ -247,39 +248,39 @@ export default function Home() {
       </GridItem>
 
       <GridItem className="overflow-hidden">
-        <InView minHeight={280}>
+        <WebGLInView minHeight={280}>
           <DitherVeilDemo />
-        </InView>
+        </WebGLInView>
       </GridItem>
 
       <GridItem className="overflow-hidden">
-        <InView minHeight={300}>
+        <WebGLInView minHeight={300}>
           <LaserFlowDemo />
-        </InView>
+        </WebGLInView>
       </GridItem>
 
       <GridItem className="overflow-hidden">
-        <InView minHeight={280}>
+        <WebGLInView minHeight={280}>
           <StrandsDemo />
-        </InView>
+        </WebGLInView>
       </GridItem>
 
       <GridItem className="overflow-hidden">
-        <InView minHeight={260}>
+        <WebGLInView minHeight={260}>
           <FluidGlassDemo />
-        </InView>
+        </WebGLInView>
       </GridItem>
 
       <GridItem className="grid place-items-center bg-tile">
-        <InView minHeight={332}>
+        <WebGLInView minHeight={332}>
           <HoloCardDemo />
-        </InView>
+        </WebGLInView>
       </GridItem>
 
       <GridItem className="grid place-items-center bg-tile p-3">
-        <InView minHeight={360}>
+        <WebGLInView minHeight={360}>
           <ReflectiveCardDemo />
-        </InView>
+        </WebGLInView>
       </GridItem>
 
       <GridItem className="grid place-items-center bg-tile">
@@ -289,19 +290,21 @@ export default function Home() {
       </GridItem>
 
       <GridItem className="overflow-hidden">
-        <GlassSurfaceDemo />
+        <WebGLInView minHeight={240}>
+          <GlassSurfaceDemo />
+        </WebGLInView>
       </GridItem>
 
       <GridItem className="overflow-hidden bg-tile">
-        <InView minHeight={260}>
+        <WebGLInView minHeight={260}>
           <FlexCarouselDemo />
-        </InView>
+        </WebGLInView>
       </GridItem>
 
       <GridItem className="grid place-items-center bg-tile">
-        <InView minHeight={240}>
+        <WebGLInView minHeight={240}>
           <FolderDemo />
-        </InView>
+        </WebGLInView>
       </GridItem>
 
       <GridItem className="grid place-items-center bg-tile p-3">
